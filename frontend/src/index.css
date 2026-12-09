@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --navy: #101C2C;
+    --teal: #42D6C3;
+    --bg: #F5F7F6;
+    --white: #FFFFFF;
+    --muted: #84919C;
+    --border-subtle: rgba(16, 28, 44, 0.10);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F7F6;
+    color: #101C2C;
+  }
+
+  html.dark {
+    background-color: #0B1420;
+    color: #F5F7F6;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #F5F7F6;
+    color: #101C2C;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #0B1420;
+    color: #F5F7F6;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(16, 28, 44, 0.10);
+  box-shadow: 0 20px 50px rgba(16, 28, 44, 0.08);
+}
+
+html.dark .glass-light {
+  background: rgba(16, 28, 44, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: #F5F7F6;
+}
+
+.glass-dark {
+  background: rgba(16, 28, 44, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(16, 28, 44, 0.28);
+}
+
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 10;
+}
